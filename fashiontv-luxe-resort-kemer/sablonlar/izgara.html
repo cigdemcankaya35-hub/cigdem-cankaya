@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profil Izgarası Taslağı: @fashiontvluxeresortkemer</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#111;font-family:'Inter','Jost',sans-serif;width:1170px}
+.head{padding:50px 48px 30px;display:flex;align-items:center;gap:56px}
+.avatar{width:240px;height:240px;border-radius:50%;background:#0A0A0A;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;flex:none;outline:3px solid #ddd;outline-offset:6px}
+.avatar b{font:500 26px/1 'Jost';letter-spacing:.4em;padding-left:.4em}
+.avatar i{font:italic 400 18px/1 'Bodoni Moda';color:#C9A86A;margin-top:12px;letter-spacing:.08em}
+.user{font:600 40px/1 'Inter'}
+.stats{display:flex;gap:56px;margin-top:30px}
+.stats div{font:400 30px/1.2 'Inter';color:#444}
+.stats b{display:block;font-weight:600;color:#111;font-size:36px}
+.bio{padding:0 48px;font:400 31px/1.45 'Inter'}
+.bio .name{font-weight:600}
+.bio .link{color:#00376b;font-weight:500}
+.btns{display:flex;gap:16px;padding:34px 48px}
+.btns div{flex:1;background:#efefef;border-radius:20px;text-align:center;font:600 30px/80px 'Inter'}
+.hl{display:flex;gap:34px;padding:10px 48px 40px;overflow:hidden}
+.hl figure{flex:none;text-align:center}
+.hl .c{width:140px;height:140px;border-radius:50%;border:2px solid #ddd;padding:6px}
+.hl .c div{width:100%;height:100%;border-radius:50%;background-size:150% auto;background-position:center}
+.hl figcaption{font:400 24px/1 'Inter';margin-top:14px}
+.tabs{display:flex;border-top:1px solid #dbdbdb}
+.tabs div{flex:1;text-align:center;font:500 26px/90px 'Inter';letter-spacing:.1em;color:#999}
+.tabs div.on{color:#111;border-bottom:3px solid #111}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;background:#000}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.tile .kind{position:absolute;top:16px;right:18px;color:#fff;font:600 22px/1 'Inter';text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.ann{display:none;position:absolute;left:0;right:0;bottom:0;background:rgba(10,10,10,.86);color:#fff;padding:18px 20px;font:400 21px/1.35 'Jost'}
+.ann b{color:#C9A86A;font-weight:500;letter-spacing:.1em}
+.ann .n{position:absolute;top:-62px;left:16px;width:48px;height:48px;border-radius:50%;background:#C9A86A;color:#0A0A0A;font:600 24px/48px 'Jost';text-align:center}
+body.annot .ann{display:block}
+</style>
+</head>
+<body>
+<div class="head">
+  <div class="avatar"><b>FTV</b><i>Luxe Resort</i></div>
+  <div>
+    <div class="user">fashiontvluxeresortkemer</div>
+    <div class="stats"><div><b>9</b>posts</div><div><b>—</b>followers</div><div><b>—</b>following</div></div>
+  </div>
+</div>
+<div class="bio">
+  <div class="name">FashionTV Luxe Resort ✦ Kemer</div>
+  Life is a runway. Hayat bir podyum.<br>
+  Ultra All Inclusive · Göynük, Antalya<br>
+  🌊 Private beach · Spa · Fine dining<br>
+  <span class="link">↓ 2027 Early Booking</span>
+</div>
+<div class="btns"><div>Follow</div><div>Message</div><div>Book now</div></div>
+<div class="hl" id="hl"></div>
+<div class="tabs"><div class="on">▦ POSTS</div><div>▶ REELS</div><div>◉ TAGGED</div></div>
+<div class="grid" id="grid"></div>
+
+<script>
+// Izgara sırası: sol üst en yeni paylaşım. [dosya, tür, sıra no, tarih, başlık, sütun]
+const posts = [
+  ['06-2027-collection-kapak','▦',9,'28 Ara','The 2027 Collection','Book the Season'],
+  ['16-reel-kapak-robe-to-runway','▶',8,'22 Ara','From robe to runway','Runway Resort'],
+  ['15-reel-kapak-ftv-gold','▶',7,'18 Ara','FTV Gold kokteyl','Taste & Night'],
+  ['08-liste-kisin-neden-kemer','▦',6,'14 Ara','Kışın neden Kemer?','Book the Season'],
+  ['14-reel-kapak-spa-asmr','▶',5,'10 Ara','Spa ASMR','Wellness'],
+  ['05-faces-of-ftv','▶',4,'8 Ara','Meet the Chef','Faces of FTV'],
+  ['04-editoryal-tek-gorsel','',3,'5 Ara','Black & Gold','Runway Resort'],
+  ['01-carousel-kapak-48-hours','▦',2,'3 Ara','48 Hours in Kemer','Kemer Beyond'],
+  ['09-reel-kapak-off-season','▶',1,'1 Ara','The Off-Season Edit','Runway Resort'],
+];
+document.getElementById('grid').innerHTML = posts.map(([f,k,n,d,t,p]) =>
+  `<div class="tile"><img src="png/${f}.png"><span class="kind">${k}</span>
+   <div class="ann"><span class="n">${n}</span><b>${d.toUpperCase()}</b> · ${p}<br>${t}</div></div>`).join('');
+const hl = [['01-rooms','Rooms'],['02-taste','Taste'],['03-spa','Spa'],['04-night','Night'],['05-kemer','Kemer'],['06-runway','Runway'],['07-offers','Offers']];
+document.getElementById('hl').innerHTML = hl.map(([f,n]) =>
+  `<figure><div class="c"><div style="background-image:url(png/13-highlight-${f}.png)"></div></div><figcaption>${n}</figcaption></figure>`).join('');
+if (location.hash === '#plan') document.body.classList.add('annot');
+</script>
+</body>
+</html>
